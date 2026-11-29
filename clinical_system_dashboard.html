@@ -748,7 +748,7 @@
         });
         if (resp.ok) {
           const result = await resp.json();
-          alert(`✅ Patient Assessment Saved to SQLite Database!\n\nMRN: ${result.mrn}\nDiagnosis: ${result.diagnosis}\nProbability: ${(result.risk_probability * 100).toFixed(1)}%\nAction: ${result.clinical_action}`);
+          alert(`✅ Patient Assessment Recorded!\n\nMRN: ${result.mrn}\nDiagnosis: ${result.diagnosis}\nProbability: ${(result.risk_probability * 100).toFixed(1)}%\nAction: ${result.clinical_action}`);
           loadHistoryFromAPI();
           document.getElementById('displayMRN').innerText = 'PT-' + Math.floor(Math.random() * 9000 + 1000);
           saveBtn.disabled = false;

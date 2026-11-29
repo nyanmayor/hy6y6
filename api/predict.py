@@ -24,6 +24,19 @@ class handler(BaseHTTPRequestHandler):
         self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
         self.end_headers()
 
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.end_headers()
+        info = {
+            "service": "CardioGuard CDSS Prediction API",
+            "status": "healthy",
+            "method": "POST",
+            "description": "Send JSON payload with clinical vitals to obtain risk probability and stratification."
+        }
+        self.wfile.write(json.dumps(info, indent=2).encode('utf-8'))
+
     def do_POST(self):
         content_length = int(self.headers.get('Content-Length', 0))
         body = self.rfile.read(content_length)
