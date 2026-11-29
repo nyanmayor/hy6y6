@@ -1,0 +1,10 @@
+.git
+.github
+*.db
+hospital_system.db
+*.bat
+*.ps1
+Dockerfile
+.dockerignore
+run_system.*
+heart_disease_results.png
