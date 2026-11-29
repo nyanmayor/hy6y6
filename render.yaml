@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cardioguard-cdss
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python clinical_api_server.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
